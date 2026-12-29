@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Companies | FileSure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">FS</span>
+        <div>
+          <p class="brand-name">FileSure</p>
+          <p class="brand-tagline">Side-by-Side Company Comparison</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="back-search-btn" id="back-to-search-link">
+          &larr; Back to Search
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container compare-main" tabindex="-1">
+    <section class="hero">
+      <div class="compare-hero-row">
+        <div>
+          <h1>Compare Companies Side-by-Side</h1>
+          <p class="hero-subtitle">
+            Spot differences in Company Number (CIN), incorporation date, status, former name, and paid-up capital—especially useful for near-twins.
+          </p>
+        </div>
+        <div class="compare-top-actions">
+          <button type="button" id="export-compare-csv-btn" class="export-csv-btn" hidden>
+            Export Comparison CSV
+          </button>
+          <button type="button" id="clear-all-compare-btn" class="reset-link-btn" hidden>
+            Clear all
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div id="compare-error" class="error-banner" role="alert" hidden></div>
+
+    <section id="compare-empty" class="empty-state" hidden>
+      <h2>Select companies to compare</h2>
+      <p class="empty-message">
+        Pick at least 2 companies from the search page using the <strong>+ Compare</strong> button, or try a quick near-twin comparison below.
+      </p>
+      <div class="empty-actions compare-empty-actions">
+        <a href="index.html" class="search-submit-btn compare-link-cta">Go to Company Search</a>
+        <button type="button" id="load-sample-twins-btn" class="primary-outline-btn">
+          Load sample near-twins (Manthan Logistics)
+        </button>
+      </div>
+    </section>
+
+    <section id="compare-table-section" class="compare-table-card" hidden>
+      <div class="compare-table-scroll">
+        <table class="compare-table" id="compare-table">
+          <caption class="visually-hidden">Side-by-side comparison of selected companies</caption>
+          <thead id="compare-thead"></thead>
+          <tbody id="compare-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>FileSure Take-Home Project &middot; Company Comparison View (<code>companies.csv</code>)</p>
+    </div>
+  </footer>
+
+  <script src="search.js"></script>
+  <script src="compare.js"></script>
+</body>
+</html>

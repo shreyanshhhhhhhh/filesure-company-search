@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Search | FileSure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">FS</span>
+        <div>
+          <p class="brand-name">FileSure</p>
+          <p class="brand-tagline">Indian Company &amp; LLP Master Search</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <p class="dataset-badge" id="dataset-badge">600 Registered Companies</p>
+        <a href="compare.html" class="header-compare-link" id="header-compare-link">
+          Compare (<span id="header-compare-count">0</span>)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <section class="hero">
+      <h1>Find any company, even if the name isn’t exact</h1>
+      <p class="hero-subtitle">
+        Search by current name, former name, or 21-digit Company Number (CIN).
+        Built to handle spelling mistakes, abbreviations like <em>Pvt Ltd</em>, and similar names.
+      </p>
+    </section>
+
+    <div class="page-grid">
+      <div class="main-column">
+        <search class="search-panel">
+          <form id="search-form" novalidate>
+            <div class="search-field-group">
+              <label for="search-input" class="search-label">
+                Company name, old name, or CIN
+              </label>
+              <p id="search-hint" class="search-hint">
+                Start typing even 1 letter for instant recommendations, an old name, or a CIN like <code>U16488TG1997PTC100685</code>.
+              </p>
+
+              <div class="search-input-row">
+                <div class="search-autocomplete">
+                  <div class="input-wrapper">
+                    <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input
+                      type="search"
+                      id="search-input"
+                      name="q"
+                      placeholder="e.g. Manthan Logistics, Everline Foods Pvt Ltd, or Chnadika..."
+                      autocomplete="off"
+                      autocorrect="off"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      enterkeyhint="search"
+                      role="combobox"
+                      aria-autocomplete="list"
+                      aria-expanded="false"
+                      aria-controls="suggestions-list"
+                      aria-describedby="search-hint query-notice"
+                    >
+                    <button
+                      type="button"
+                      id="clear-search-btn"
+                      class="clear-btn"
+                      aria-label="Clear search text"
+                      hidden
+                    >
+                      Clear
+                    </button>
+                  </div>
+                  <ul
+                    id="suggestions-list"
+                    class="suggestions-list"
+                    role="listbox"
+                    aria-label="Company name recommendations"
+                    hidden
+                  ></ul>
+                </div>
+                <button type="submit" class="search-submit-btn">Search</button>
+              </div>
+
+              <p id="query-notice" class="query-notice" role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <div class="quick-examples" aria-label="Example searches">
+              <span class="examples-label">Try:</span>
+              <button type="button" class="example-chip" data-query="Manthan Logistics">Manthan Logistics (near-twins)</button>
+              <button type="button" class="example-chip" data-query="Everline Foods Pvt Ltd">Everline Foods Pvt Ltd (old name)</button>
+              <button type="button" class="example-chip" data-query="Chnadika Textils">Chnadika Textils (typo)</button>
+              <button type="button" class="example-chip" data-query="U16488TG1997PTC100685">U16488TG1997PTC100685 (CIN)</button>
+            </div>
+
+            <div id="recent-searches-row" class="recent-searches-row" hidden>
+              <span class="examples-label">Recent:</span>
+              <div id="recent-chips" class="recent-chips"></div>
+              <button type="button" id="clear-recent-btn" class="clear-recent-btn">Clear</button>
+            </div>
+
+            <div class="filters-bar">
+              <div class="filter-group state-filter-group">
+                <label for="state-filter" class="filter-label">State</label>
+                <select id="state-filter" name="state" class="filter-select">
+                  <option value="">All states</option>
+                </select>
+              </div>
+
+              <div class="filter-group sort-filter-group">
+                <label for="sort-filter" class="filter-label">Rank / Sort by</label>
+                <select id="sort-filter" name="sort" class="filter-select">
+                  <option value="relevance">Best match (Relevance + Popularity)</option>
+                  <option value="capital-desc">Paid-up Capital (High to Low)</option>
+                  <option value="newest">Newest Incorporated</option>
+                  <option value="name-asc">Name (A to Z)</option>
+                </select>
+              </div>
+
+              <fieldset class="filter-group status-fieldset">
+                <legend class="filter-label">Status</legend>
+                <div class="status-pills" id="status-pills">
+                  <label class="status-pill">
+                    <input type="radio" name="status" value="" checked>
+                    <span>All</span>
+                  </label>
+                  <label class="status-pill">
+                    <input type="radio" name="status" value="Active">
+                    <span>Active</span>
+                  </label>
+                  <label class="status-pill">
+                    <input type="radio" name="status" value="Amalgamated">
+                    <span>Amalgamated</span>
+                  </label>
+                  <label class="status-pill">
+                    <input type="radio" name="status" value="Strike Off">
+                    <span>Strike Off</span>
+                  </label>
+                  <label class="status-pill">
+                    <input type="radio" name="status" value="Under Liquidation">
+                    <span>Under Liquidation</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+        </search>
+
+        <section class="results-section" aria-label="Search results">
+          <div class="results-toolbar">
+            <p id="results-summary" class="results-summary" aria-live="polite">
+              Loading company records...
+            </p>
+            <div class="toolbar-actions">
+              <button type="button" id="export-csv-btn" class="export-csv-btn" hidden>
+                Export CSV
+              </button>
+              <button type="button" id="reset-all-btn" class="reset-link-btn" hidden>
+                Reset search &amp; filters
+              </button>
+            </div>
+          </div>
+
+          <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+          <ul id="results-list" class="results-list"></ul>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <h2 id="empty-title">No exact match found</h2>
+            <p id="empty-message" class="empty-message"></p>
+
+            <div id="similar-suggestions-wrap" class="similar-suggestions-wrap" hidden>
+              <p class="similar-heading">Did you mean one of these similar companies?</p>
+              <ul id="similar-suggestions-list" class="similar-suggestions-list"></ul>
+            </div>
+
+            <div class="empty-tips">
+              <p class="empty-tips-heading">What to try next:</p>
+              <ul>
+                <li>Click one of the similar companies suggested above, or search with a shorter brand word (like <strong>Chandika</strong> or <strong>Bluepeak</strong>).</li>
+                <li>If the company rebranded, try searching its <strong>old name</strong>.</li>
+                <li>Search by the 21-character <strong>Company Number (CIN)</strong> or its last 6 digits.</li>
+                <li>Reset the <strong>State</strong> or <strong>Status</strong> filter in case the company is registered in another state.</li>
+              </ul>
+            </div>
+            <div class="empty-actions">
+              <button type="button" id="empty-reset-btn" class="primary-outline-btn">
+                Show all companies
+              </button>
+            </div>
+          </div>
+
+          <div id="load-more-wrap" class="load-more-wrap" hidden>
+            <button type="button" id="load-more-btn" class="load-more-btn">
+              Show more companies
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="compare-sidebar" aria-label="Compare companies">
+        <div class="compare-card-panel">
+          <div class="compare-panel-head">
+            <div>
+              <h2 class="compare-panel-title">Compare Companies</h2>
+              <p class="compare-panel-sub">Select 2 to 4 companies to compare side-by-side on a dedicated page.</p>
+            </div>
+            <span class="compare-count-badge" id="compare-count-badge">0 / 4</span>
+          </div>
+
+          <ul id="compare-sidebar-list" class="compare-sidebar-list"></ul>
+
+          <p id="compare-empty-msg" class="compare-empty-msg">
+            Click <strong>+ Compare</strong> on any company card to add it here.
+          </p>
+
+          <div class="compare-panel-actions">
+            <a
+              href="compare.html"
+              id="open-compare-page-btn"
+              class="open-compare-btn is-disabled"
+              aria-disabled="true"
+            >
+              Open Compare Page &rarr;
+            </a>
+            <button type="button" id="clear-compare-btn" class="clear-compare-btn" hidden>
+              Clear selection
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>FileSure Take-Home Project &middot; Sample registry of 600 companies (<code>companies.csv</code>)</p>
+    </div>
+  </footer>
+
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
